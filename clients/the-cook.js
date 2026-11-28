@@ -3,7 +3,7 @@
 //
 // Time zone: the site showed 6:09 PM when it was 7:10 PM Eastern, so the plan runs on Central time.
 // Day shape read off the site's timeline: up 7:30, sun on the step 7:40, market 8:30-10:00,
-// the session 11-12, market 1:00-3:00, the cook 3:30, supper 6:30, asleep 11:30-7:30.
+// the session 11-12, market 1:00-3:00, the cook 3:30, last meal 6:30, asleep 11:30-7:30.
 
 export default {
   slug: 'the-cook',
@@ -40,8 +40,8 @@ export default {
     {
       time: '18:20',
       text: [
-        "Supper at 6:30. All of it. 165 doesn't happen on half a plate.",
-        'Supper at 6:30. Finish the plate.',
+        "Last meal at 6:30. Eat all of it. 165 doesn't happen on half a plate.",
+        'Last meal of the day at 6:30. Clear the plate.',
       ],
     },
     {

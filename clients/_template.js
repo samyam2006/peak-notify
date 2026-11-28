@@ -1,5 +1,7 @@
 // Copy this file to clients/<their-name>.js, fill it in, then add one line to clients/index.js.
 // Run `npm run check` before you deploy. It catches bad phone numbers, time zones and times.
+//
+// Omar's wording: plain and direct, no emojis. Call the evening meal "last meal", never "supper".
 
 export default {
   slug: 'first-last', // lowercase-with-dashes, unique, never change it once texts have gone out
