@@ -1,7 +1,11 @@
 // Copy this file to clients/<their-name>.js, fill it in, then add one line to clients/index.js.
 // Run `npm run check` before you deploy. It catches bad phone numbers, time zones and times.
 //
-// Omar's wording: plain and direct, no emojis. Call the evening meal "last meal", never "supper".
+// How the texts should sound (Omar's standard):
+//   - Professional and motivational, like a confident coach. Complete sentences, never cute or poetic.
+//   - Specific to this client: their times, their meals, their goal. Use {name}.
+//   - No emojis, no slang. Call the evening meal "last meal", never "supper".
+//   - Keep each under about 140 characters so it fits in one text with the "1PercentSociety: " prefix.
 
 export default {
   slug: 'first-last', // lowercase-with-dashes, unique, never change it once texts have gone out
@@ -19,18 +23,18 @@ export default {
   // text can be a list; it rotates one per day so the same slot doesn't read the same every morning.
   // Optional per text: from / until (YYYY-MM-DD), except: ['YYYY-MM-DD', ...]
   daily: [
-    { time: '07:00', days: 'daily', text: 'Up. Water before anything.' },
-    { time: '17:30', days: 'mon,wed,fri', text: ['Gym at 6.', 'Gym at 6. Bag is by the door.'] },
+    { time: '07:00', days: 'daily', text: 'Good morning, {name}. Start with water and 10 minutes outside before anything else.' },
+    { time: '17:30', days: 'mon,wed,fri', text: ['Training at 6:00, {name}. Bring full effort today.', 'Gym at 6:00. Your bag is packed. Go execute.'] },
   ],
 
   // One-off texts on specific dates (appointments, tests, deadlines).
   dates: {
-    // '2026-11-22': [{ time: '08:00', text: 'Blood test today. Fasted.' }],
+    // '2026-12-05': [{ time: '07:30', text: 'Blood test this morning, {name}. Stay fasted until it is done.' }],
   },
 
   // Optional: Claude reads their site each morning and writes that day's text from it.
   // Needs ANTHROPIC_API_KEY in Netlify. fallback is sent if the site or Claude can't be reached.
-  // ai: { time: '06:45', days: 'daily', notes: 'Push protein. Keep it blunt.', fallback: 'Open your plan: {site}' },
+  // ai: { time: '06:45', days: 'daily', notes: 'Prioritize protein and training.', fallback: 'Good morning, {name}. Check your plan and attack the day.' },
 
   // welcome: false, // skip the one-time "you're set up, reply STOP to opt out" text
 

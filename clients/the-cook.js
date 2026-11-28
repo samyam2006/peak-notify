@@ -1,4 +1,5 @@
 // DRAFT from two screenshots of this client's plan site (THE COOK / HEALTH).
+// Texts are specific to this client: his schedule, his goal weight (165), his meal prep.
 // Fill in name, phone and site. Check the times and the days marked "guess" against the full plan.
 //
 // Time zone: the site showed 6:09 PM when it was 7:10 PM Eastern, so the plan runs on Central time.
@@ -7,7 +8,7 @@
 
 export default {
   slug: 'the-cook',
-  name: 'CLIENT NAME',
+  name: 'CLIENT NAME', // placeholder until Omar sends the real first name
   phone: '+1XXXXXXXXXX',
   timezone: 'America/Chicago',
   site: 'https://CLIENT-SITE.netlify.app',
@@ -19,54 +20,44 @@ export default {
     {
       time: '07:30',
       text: [
-        "Up. Ten minutes on the step at 7:40, no glasses. That's the sun you get today.",
-        '7:40 on the step. Ten minutes, no glasses, before any screen.',
+        'Good morning, {name}. Get outside at 7:40 for 10 minutes of sunlight, no sunglasses. It sets your energy for the whole day.',
+        '{name}, start the day right: 10 minutes of morning sun at 7:40, before any screens. Small habits build big results.',
       ],
-      except: ['2026-11-22'], // kit morning has its own text
     },
     {
       // guess: session on market days. US markets are closed Thanksgiving.
       time: '10:50',
       days: 'weekdays',
-      text: 'The session at 11. Close the screens and go.',
+      text: [
+        'Training session at 11:00, {name}. Step away from the screens and give it full effort.',
+        'Session at 11:00. Every rep moves you closer to 165. Show up and execute.',
+      ],
       except: ['2026-11-26'],
     },
     {
-      // guess: Monday cook covers Tue-Thu. Add the second cook day once you check the plan.
+      // guess: Monday prep covers Tue-Thu. Add the second prep day once you check the plan.
       time: '15:20',
       days: 'mon',
-      text: 'The cook at 3:30. 5 lb beef or venison with the liver, a tray of thighs, two rice cooker loads, potatoes, a dozen eggs. Tue-Thu into glass.',
+      text: 'Meal prep at 3:30: 5 lb beef or venison with liver, a tray of thighs, rice, potatoes and a dozen eggs. Prep today, win the week.',
     },
     {
       time: '18:20',
       text: [
-        "Last meal at 6:30. Eat all of it. 165 doesn't happen on half a plate.",
-        'Last meal of the day at 6:30. Clear the plate.',
+        'Last meal at 6:30, {name}. Finish the full plate. Hitting your food every day is how you reach 165.',
+        'Last meal of the day at 6:30. Eat all of it. Consistency is what builds the size.',
       ],
     },
     {
       time: '22:45',
-      text: 'Screens off. Lights out by 11:30 for the full eight hours.',
+      text: 'Time to wind down, {name}. Screens off and lights out by 11:30 for a full 8 hours. Recovery is where the growth happens.',
     },
   ],
 
   dates: {
-    '2026-11-16': [{ time: '19:30', text: "Order the Rythm kit tonight if it isn't ordered. It's for Sunday the 22nd." }],
-    '2026-11-17': [{ time: '08:00', text: "If the Rythm kit still isn't ordered, do it before the bell. Sunday is {until:2026-11-22}." }],
-    '2026-11-21': [
-      {
-        time: '19:30',
-        text: "Kit tomorrow. Fasted means water only from tonight until it's done. Put the kit next to the coffee so it comes first.",
-      },
-    ],
-    '2026-11-22': [
-      {
-        time: '07:30',
-        text: 'Kit first. Fasted, before coffee, inside the hour. Then the step at 7:40. Your first testosterone number is in that kit.',
-      },
-    ],
+    // One-off texts go here, e.g. a test or a check-in call:
+    // '2026-12-05': [{ time: '08:00', text: 'Check-in call with Omar at 12:00 today, {name}. Have your numbers ready.' }],
   },
 
   // Turn this on to have Claude write the morning text from the site instead of the 7:30 one above.
-  // ai: { time: '07:30', notes: 'Trader on Central time. Underweight, goal 165. Blunt, short.', fallback: 'The step at 7:40. Then the plan: {site}' },
+  // ai: { time: '07:30', notes: 'Trader on Central time. Gaining weight, goal 165.', fallback: 'Good morning, {name}. Sun at 7:40, then attack the plan.' },
 };
