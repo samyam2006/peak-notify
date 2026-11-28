@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Text Sign-Up | The 1% Society</title>
+<meta name="description" content="Current The 1% Society clients: sign up for daily reminder texts from your coaching plan. 1PercentSociety LLC.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#18221D; --panel:#202D27; --line:#34453C;
+  --ink:#ECE6D8; --muted:#A9B2A6; --brass:#C49A4A; --brass-ink:#18221D;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#EEEBE3; --panel:#E3DFD3; --line:#C9C3B3;
+    --ink:#1B2620; --muted:#55615A; --brass:#8E6A25; --brass-ink:#F6F2E8;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#EEEBE3; --panel:#E3DFD3; --line:#C9C3B3;
+  --ink:#1B2620; --muted:#55615A; --brass:#8E6A25; --brass-ink:#F6F2E8;
+}
+:root[data-theme="dark"]{
+  --bg:#18221D; --panel:#202D27; --line:#34453C;
+  --ink:#ECE6D8; --muted:#A9B2A6; --brass:#C49A4A; --brass-ink:#18221D;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:1.0625rem;line-height:1.6}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;line-height:.95;margin:0}
+a{color:var(--brass)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.mark{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:1.4rem;letter-spacing:.02em}
+.top nav a{color:var(--muted);text-decoration:none;margin-left:1.25rem;font-size:.95rem}
+.top nav a:hover{color:var(--ink)}
+
+.hero{padding:4.5rem 0 3.5rem;display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:end}
+.hero h1{font-weight:900;font-size:clamp(3.4rem,10vw,7.5rem);text-transform:uppercase;letter-spacing:-.01em}
+.hero p.lede{font-size:1.2rem;max-width:34ch;color:var(--ink);margin:0 0 1.5rem}
+.hero .by{color:var(--muted);margin:1.25rem 0 0}
+.btn{display:inline-block;background:var(--brass);color:var(--brass-ink);text-decoration:none;font-weight:600;padding:.9rem 1.4rem;border-radius:2px}
+.btn:hover{filter:brightness(1.08)}
+
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(2.2rem,5vw,3.2rem);text-transform:uppercase;margin-bottom:1.75rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+ul.inc{list-style:none;padding:0;margin:0}
+ul.inc li{padding:.85rem 0;border-bottom:1px solid var(--line)}
+ul.inc li strong{display:block}
+ul.inc li span{color:var(--muted)}
+
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+ol.steps li{counter-increment:s}
+ol.steps li::before{content:counter(s);display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:3rem;color:var(--brass);line-height:1}
+ol.steps strong{display:block;margin:.4rem 0 .25rem}
+ol.steps p{margin:0;color:var(--muted);font-size:.97rem}
+
+.tiers{max-width:34rem;display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line)}
+.tier{padding:1.75rem;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.tier:last-child{border-right:0}
+.tier.feature{background:var(--panel)}
+.tier h3{font-size:1.8rem;text-transform:uppercase}
+.price{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:3rem;margin:.6rem 0 .2rem}
+.tier .note{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
+.tier ul{padding-left:1.1rem;margin:0 0 1.5rem;flex:1}
+.tier li{margin:.35rem 0}
+.payline{color:var(--muted);margin-top:1.25rem;max-width:60ch}
+
+.policy p{max-width:65ch;color:var(--muted)}
+.policy h3{font-size:1.5rem;text-transform:uppercase;margin:1.5rem 0 .5rem;color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.92rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:3rem;gap:1.5rem}
+  .two{grid-template-columns:1fr}
+  ol.steps{grid-template-columns:1fr 1fr}
+  .tiers{grid-template-columns:1fr}
+  .tier{border-right:0;border-bottom:1px solid var(--line)}
+  .tier:last-child{border-bottom:0}
+  .top nav{display:none}
+}
+@media (max-width:480px){ ol.steps{grid-template-columns:1fr} }
+
+.lede2{font-size:1.15rem;max-width:52ch;margin:0 0 2rem}
+form.signup{max-width:38rem;background:var(--panel);border:1px solid var(--line);padding:1.75rem;border-radius:2px}
+form.signup label.field{display:block;font-weight:600;margin:0 0 1.1rem}
+form.signup label.field small{color:var(--muted);font-weight:400}
+form.signup input[type=text],form.signup input[type=tel],form.signup input[type=email]{display:block;width:100%;margin-top:.4rem;padding:.8rem .9rem;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;font-weight:400}
+form.signup input:focus{outline:3px solid var(--brass);outline-offset:1px}
+.consent{display:flex;gap:.8rem;align-items:flex-start;margin:.4rem 0 1.4rem;padding:1rem;border:1px solid var(--line);background:var(--bg);font-size:.95rem;line-height:1.55;cursor:pointer}
+.consent input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--brass);cursor:pointer}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+button.btn:disabled{opacity:.6;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{display:none;margin-top:1.2rem;padding:.9rem 1rem;border-left:3px solid var(--brass);background:var(--bg)}
+.msg.show{display:block}
+.fine{max-width:38rem;color:var(--muted);font-size:.95rem;margin-top:1.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="index.html" style="color:var(--ink);text-decoration:none">The 1% Society</a>
+    <nav aria-label="Site"><a href="index.html">Home</a><a href="join.html">Text sign-up</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+  </header>
+  <section class="policy" style="border-top:0">
+    <h2>Daily texts from your plan</h2>
+    <p class="lede2">For current The 1% Society coaching clients. Your coach sends short reminders at the times in your plan: meals, training, sleep and check-ins. Sign up once with the number you want them on.</p>
+
+    <form class="signup" id="form" novalidate>
+      <label class="field">Full name
+        <input type="text" name="name" autocomplete="name" required maxlength="80">
+      </label>
+      <label class="field">Mobile number
+        <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(410) 555-0123" required>
+      </label>
+      <label class="field">Email <small>(optional)</small>
+        <input type="email" name="email" autocomplete="email" maxlength="120">
+      </label>
+      <div class="hp" aria-hidden="true">
+        <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <label class="consent">
+        <input type="checkbox" name="consent" id="consent">
+        <span id="consent-text">Yes, text me my daily coaching reminders from 1PercentSociety LLC at the mobile number above: meals, training, sleep and check-ins from my plan. Up to 6 msgs/day. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. Consent is not a condition of coaching. See our <a href="privacy.html" target="_blank">Privacy Policy</a> and <a href="terms.html" target="_blank">Terms</a>.</span>
+      </label>
+      <button class="btn" type="submit" id="submit">Sign up</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+
+    <p class="fine">You can stop the texts at any time by replying STOP. Reply HELP for help, or email <a href="mailto:ohmee8@gmail.com">ohmee8@gmail.com</a>. We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.</p>
+  </section>
+</div>
+<footer>
+  <div class="wrap row">
+    <span>&copy; 2026 1PercentSociety LLC. Columbia, Maryland.</span>
+    <span><a href="join.html">Text sign-up</a> &nbsp; <a href="terms.html">Terms &amp; Conditions</a> &nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp; <a href="index.html#policies">Refunds</a></span>
+  </div>
+</footer>
+<script>
+const form = document.getElementById('form');
+const msg = document.getElementById('msg');
+const button = document.getElementById('submit');
+const show = (text) => { msg.textContent = text; msg.className = 'msg show'; };
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  data.consent = document.getElementById('consent').checked;
+  if (!data.name.trim()) return show('Please enter your name.');
+  if (data.phone.replace(/\D/g, '').length < 10) return show('Please enter your 10-digit mobile number.');
+  button.disabled = true;
+  try {
+    const res = await fetch('/api/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const out = await res.json().catch(() => null);
+    if (!out) throw new Error("We couldn't save your sign-up right now. Please try again later, or email ohmee8@gmail.com.");
+    if (!res.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
+    if (out.textStart) show("You're signed up, but this number replied STOP before. Text START to the number your coaching texts come from to turn them back on.");
+    else if (out.consent) show("You're signed up. A confirmation text is on its way, and your reminders start on the schedule in your plan.");
+    else show("Saved. You didn't check the box, so you won't get texts. Check it and sign up again whenever you want them.");
+    if (out.consent) { form.querySelectorAll('input, button').forEach((el) => (el.disabled = true)); return; }
+  } catch (err) {
+    show(err.message);
+  }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>

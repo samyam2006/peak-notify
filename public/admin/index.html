@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Client texts</title>
+<style>
+  :root { --bg:#0d0e11; --panel:#15171c; --line:#262a31; --text:#eeeee8; --dim:#9a9ca3; --accent:#f0994a; --good:#7fcf8e; --bad:#ec6f5c; --info:#8fb3e8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font:800 44px/1 "Arial Narrow", "Helvetica Neue", Arial, sans-serif; letter-spacing:-.02em; text-transform:uppercase; margin:0 0 6px; }
+  .sub { color:var(--dim); margin:0 0 24px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+  input, button { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; }
+  input[type=password] { width:260px; }
+  button { cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#111; border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px; }
+  .chip { font-size:13px; padding:4px 10px; border-radius:99px; border:1px solid var(--line); color:var(--dim); }
+  .chip.on { color:var(--good); border-color:#2d4a33; }
+  .chip.off { color:var(--bad); border-color:#4d2a25; }
+  .banner { padding:10px 14px; border-radius:8px; margin-bottom:16px; border-left:3px solid var(--accent); background:#221a12; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; margin-bottom:18px; overflow:hidden; }
+  .card header { padding:14px 18px; display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; border-bottom:1px solid var(--line); }
+  .card h2 { margin:0; font-size:20px; }
+  .meta { color:var(--dim); font-size:13px; }
+  .meta a { color:var(--dim); }
+  .problems { margin:0; padding:10px 18px 10px 36px; color:var(--bad); background:#1d1412; border-bottom:1px solid var(--line); font-size:14px; }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:10px 18px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:last-child td { border-bottom:0; }
+  td.t { white-space:nowrap; color:var(--accent); font-variant-numeric:tabular-nums; width:90px; }
+  td.msg { width:100%; }
+  td.msg small { display:block; color:var(--dim); font-size:12px; margin-top:2px; }
+  td.act { white-space:nowrap; text-align:right; }
+  td.act button { padding:4px 10px; font-size:13px; }
+  .pill { display:inline-block; font-size:12px; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--dim); white-space:nowrap; }
+  .pill.sent { color:var(--accent); border-color:#4a3420; }
+  .pill.delivered { color:var(--good); border-color:#2d4a33; }
+  .pill.failed { color:var(--bad); border-color:#4d2a25; }
+  .pill.dry { color:var(--info); border-color:#2a3a52; }
+  .empty { padding:14px 18px; color:var(--dim); }
+  .replies li { padding:8px 0; border-bottom:1px solid var(--line); list-style:none; }
+  .replies ul { padding:0 18px; margin:0; }
+  .err { color:var(--bad); }
+  #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#222; border:1px solid var(--line); padding:10px 16px; border-radius:8px; display:none; max-width:90vw; }
+  @media (max-width:640px) {
+    h1 { font-size:34px; }
+    input[type=password] { flex:1 1 calc(100% - 100px); min-width:0; width:auto; }
+    input[type=date] { flex:1; min-width:0; }
+    .card header { padding:12px 14px; }
+    table, tbody { display:block; }
+    tr { display:grid; grid-template-columns:auto 1fr; grid-template-areas:"t st" "msg msg" "act act"; gap:6px 10px; padding:12px 14px; border-bottom:1px solid var(--line); }
+    tr:last-child { border-bottom:0; }
+    td { display:block; padding:0; border:0; width:auto !important; }
+    td.t { grid-area:t; }
+    td.st { grid-area:st; justify-self:end; }
+    td.msg { grid-area:msg; }
+    td.act { grid-area:act; text-align:left; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Client texts</h1>
+  <p class="sub">What goes out today, what went out, and what came back.</p>
+
+  <div class="bar">
+    <input id="key" type="password" placeholder="Admin key" autocomplete="current-password">
+    <button class="primary" id="load">Open</button>
+    <button id="prev" title="Previous day">&larr;</button>
+    <input id="date" type="date" title="Leave empty for each client's today">
+    <button id="next" title="Next day">&rarr;</button>
+    <button id="today">Today</button>
+  </div>
+
+  <div id="out"></div>
+</main>
+<div id="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
+let data = null;
+
+function toast(msg, ms = 4000) {
+  const t = $('#toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toast.h); toast.h = setTimeout(() => (t.style.display = 'none'), ms);
+}
+
+async function api(method, body) {
+  const date = $('#date').value;
+  const url = method === 'GET' ? `/api/admin${date ? `?date=${date}` : ''}` : '/api/admin';
+  const res = await fetch(url, {
+    method,
+    headers: { 'x-admin-key': $('#key').value, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const json = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+  if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+  return json;
+}
+
+function pill(m) {
+  if (m.status === 'dry-run') return '<span class="pill dry">dry run</span>';
+  if (m.status === 'failed') return '<span class="pill failed">failed</span>';
+  if (m.twilioStatus === 'delivered') return '<span class="pill delivered">delivered</span>';
+  if (['undelivered', 'failed'].includes(m.twilioStatus)) return `<span class="pill failed">${m.twilioStatus}${m.errorCode ? ` ${esc(m.errorCode)}` : ''}</span>`;
+  if (m.status === 'sent') return `<span class="pill sent">${esc(m.twilioStatus || 'sent')}</span>`;
+  if (m.status === 'sending') return '<span class="pill sent">sending</span>';
+  return '<span class="pill">scheduled</span>';
+}
+
+function detail(m) {
+  const bits = [];
+  if (m.segments) bits.push(`${m.segments.count} SMS${m.segments.encoding === 'UCS-2' ? ' (UCS-2: a special character is making this pricier)' : ''}`);
+  if (m.error) bits.push(`<span class="err">${esc(m.error)}</span>`);
+  if (m.errorCode) bits.push(`<a class="err" href="https://www.twilio.com/docs/api/errors/${esc(m.errorCode)}" target="_blank" rel="noopener">What error ${esc(m.errorCode)} means</a>`);
+  if (m.note) bits.push(esc(m.note));
+  return bits.length ? `<small>${bits.join(' · ')}</small>` : '';
+}
+
+function signupChip(s) {
+  if (!s) return '';
+  const when = s.at ? ` ${new Date(s.at).toLocaleDateString()}` : '';
+  if (s.state === 'signed-up') return `<span class="pill delivered">signed up${when}</span>`;
+  if (s.state === 'opted-out') return `<span class="pill failed">replied STOP${when}</span>`;
+  if (s.state === 'no-consent') return '<span class="pill failed">signed up, box not checked</span>';
+  return '<span class="pill failed">not signed up yet</span>';
+}
+
+function render() {
+  const s = data.settings;
+  const chip = (on, label) => `<span class="chip ${on ? 'on' : 'off'}">${label}</span>`;
+  let html = '';
+  if (s.paused) html += '<div class="banner">PAUSED is on. Nothing is being sent.</div>';
+  else if (s.dryRun) html += '<div class="banner">DRY_RUN is on. Texts are logged here but not sent. Remove DRY_RUN in Netlify to go live.</div>';
+  html += `<div class="chips">
+    ${chip(s.twilio, s.twilio ? 'Twilio connected' : 'Twilio not set')}
+    ${chip(s.deliveryReports, s.deliveryReports ? 'Delivery reports on' : 'Delivery reports off')}
+    ${chip(!!s.owner, s.owner ? `Replies forward to ${esc(s.owner)}` : 'OWNER_PHONE not set')}
+    <span class="chip">${s.ai ? 'AI texts available' : 'AI texts off (no ANTHROPIC_API_KEY)'}</span>
+    ${s.requireSignup ? '<span class="chip on">Only texting clients who signed up at /join</span>' : '<span class="chip off">REQUIRE_SIGNUP is off</span>'}
+  </div>`;
+
+  for (const c of data.clients) {
+    html += `<section class="card"><header>
+      <h2>${esc(c.name)}</h2>
+      <span class="meta">${esc(c.slug)} · ${esc(c.phone)} · ${esc(c.timezone)} · their time now ${esc(c.localTime)}${c.site ? ` · <a href="${esc(c.site)}" target="_blank" rel="noopener">site</a>` : ''}${c.active ? '' : ' · <b>inactive</b>'}</span>
+      <span class="meta" style="margin-left:auto">${signupChip(c.signup)} ${esc(c.date)}</span>
+    </header>`;
+    if (s.requireSignup && c.signup && c.signup.state !== 'signed-up') html += `<div class="problems" style="padding-left:18px">No texts go out until ${esc(c.name)} signs up at <a href="/join" style="color:inherit">/join</a> with ${esc(c.phone)}${c.signup.state === 'opted-out' ? ' and texts START back' : ''}.</div>`;
+    if (c.problems.length) html += `<ul class="problems">${c.problems.map((p) => `<li>${esc(p)}</li>`).join('')}<li>Nothing is sent to this client until these are fixed.</li></ul>`;
+    if (!c.messages.length) html += '<div class="empty">No texts this day.</div>';
+    else {
+      html += '<table>' + c.messages.map((m) => `<tr>
+        <td class="t">${esc(m.pretty)}</td>
+        <td class="msg">${m.kind === 'ai' && !m.text ? '<i>Claude writes this from their site at send time.</i>' : esc(m.text)}${detail(m)}</td>
+        <td class="st">${pill(m)}</td>
+        <td class="act">
+          ${m.kind === 'ai' ? `<button data-ai="${esc(c.slug)}">Preview</button> ` : ''}
+          <button data-test="${esc(c.slug)}" data-slot="${esc(m.slot)}" data-date="${esc(c.date)}" title="Sends this text to OWNER_PHONE now, marked [TEST]">Send to me</button>
+        </td></tr>`).join('') + '</table>';
+    }
+    html += '</section>';
+  }
+
+  html += '<section class="card replies"><header><h2>Sign-ups</h2><span class="meta">latest 25, from <a href="/join">/join</a> or texting START</span></header>';
+  html += data.signups.length
+    ? '<ul>' + data.signups.map((x) => `<li><b>${esc(x.name || 'No name')}</b> ${esc(x.phone)} ${x.consent ? '<span class="pill delivered">agreed to texts</span>' : '<span class="pill failed">box not checked</span>'} ${x.client ? `<span class="meta">client file: ${esc(x.client)}</span>` : '<span class="meta">no client file yet</span>'}<br><span class="meta">${new Date(x.at).toLocaleString()} · ${esc(x.source || '')}${x.email ? ' · ' + esc(x.email) : ''}</span></li>`).join('') + '</ul>'
+    : '<div class="empty">No sign-ups yet. Send clients to /join.</div>';
+  html += '</section>';
+
+  html += '<section class="card replies"><header><h2>Replies</h2><span class="meta">latest 25</span></header>';
+  html += data.replies.length
+    ? '<ul>' + data.replies.map((r) => `<li><b>${esc(r.name || r.slug || r.from)}</b>${r.optOut ? ' <span class="pill failed">opted out</span>' : ''} <span class="meta">${new Date(r.at).toLocaleString()}</span><br>${esc(r.body)}</li>`).join('') + '</ul>'
+    : '<div class="empty">No replies yet.</div>';
+  html += '</section>';
+  $('#out').innerHTML = html;
+}
+
+async function load() {
+  store.set('peak-notify-key', $('#key').value);
+  $('#out').innerHTML = '<p class="sub">Loading…</p>';
+  try { data = await api('GET'); render(); }
+  catch (e) { $('#out').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
+function shift(n) {
+  const d = $('#date').value ? new Date($('#date').value + 'T12:00:00') : new Date();
+  d.setDate(d.getDate() + n);
+  $('#date').value = d.toISOString().slice(0, 10);
+  load();
+}
+
+$('#out').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  b.disabled = true;
+  try {
+    if (b.dataset.test) {
+      const r = await api('POST', { action: 'test', slug: b.dataset.test, slot: b.dataset.slot, date: b.dataset.date, to: 'owner' });
+      toast(`Sent to you: ${r.text}`);
+    } else if (b.dataset.ai) {
+      toast('Asking Claude…', 20000);
+      const r = await api('POST', { action: 'ai-preview', slug: b.dataset.ai, date: $('#date').value || undefined });
+      toast(r.text, 15000);
+    }
+  } catch (err) { toast(err.message, 8000); }
+  b.disabled = false;
+});
+$('#load').onclick = load;
+$('#key').addEventListener('keydown', (e) => e.key === 'Enter' && load());
+$('#date').onchange = load;
+$('#prev').onclick = () => shift(-1);
+$('#next').onclick = () => shift(1);
+$('#today').onclick = () => { $('#date').value = ''; load(); };
+const saved = store.get('peak-notify-key');
+if (saved) { $('#key').value = saved; load(); }
+</script>
+</body>
+</html>

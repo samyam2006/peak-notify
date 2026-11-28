@@ -1,0 +1,8 @@
+# Clean URLs for the pages Twilio's reviewers open
+/join      /join.html      200
+/privacy   /privacy.html   200
+/terms     /terms.html     200
+
+# The sign-up form saves through the texting system (its own Netlify project).
+# If that project ends up with a different name, change the address below.
+/api/join  https://1percentsociety-texts.netlify.app/api/join  200

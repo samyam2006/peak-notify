@@ -1,0 +1,6 @@
+# The public pages live on Omar's site (the website on his Twilio registration).
+# This project only serves /admin and the /api/* functions.
+/          https://omarpalmerfitness.netlify.app/          301
+/join      https://omarpalmerfitness.netlify.app/join      301
+/privacy   https://omarpalmerfitness.netlify.app/privacy   301
+/terms     https://omarpalmerfitness.netlify.app/terms     301

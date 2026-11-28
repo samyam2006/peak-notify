@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms &amp; Conditions | The 1% Society</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#18221D; --panel:#202D27; --line:#34453C;
+  --ink:#ECE6D8; --muted:#A9B2A6; --brass:#C49A4A; --brass-ink:#18221D;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#EEEBE3; --panel:#E3DFD3; --line:#C9C3B3;
+    --ink:#1B2620; --muted:#55615A; --brass:#8E6A25; --brass-ink:#F6F2E8;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#EEEBE3; --panel:#E3DFD3; --line:#C9C3B3;
+  --ink:#1B2620; --muted:#55615A; --brass:#8E6A25; --brass-ink:#F6F2E8;
+}
+:root[data-theme="dark"]{
+  --bg:#18221D; --panel:#202D27; --line:#34453C;
+  --ink:#ECE6D8; --muted:#A9B2A6; --brass:#C49A4A; --brass-ink:#18221D;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:1.0625rem;line-height:1.6}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;line-height:.95;margin:0}
+a{color:var(--brass)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.mark{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:1.4rem;letter-spacing:.02em}
+.top nav a{color:var(--muted);text-decoration:none;margin-left:1.25rem;font-size:.95rem}
+.top nav a:hover{color:var(--ink)}
+
+.hero{padding:4.5rem 0 3.5rem;display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:end}
+.hero h1{font-weight:900;font-size:clamp(3.4rem,10vw,7.5rem);text-transform:uppercase;letter-spacing:-.01em}
+.hero p.lede{font-size:1.2rem;max-width:34ch;color:var(--ink);margin:0 0 1.5rem}
+.hero .by{color:var(--muted);margin:1.25rem 0 0}
+.btn{display:inline-block;background:var(--brass);color:var(--brass-ink);text-decoration:none;font-weight:600;padding:.9rem 1.4rem;border-radius:2px}
+.btn:hover{filter:brightness(1.08)}
+
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(2.2rem,5vw,3.2rem);text-transform:uppercase;margin-bottom:1.75rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+ul.inc{list-style:none;padding:0;margin:0}
+ul.inc li{padding:.85rem 0;border-bottom:1px solid var(--line)}
+ul.inc li strong{display:block}
+ul.inc li span{color:var(--muted)}
+
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+ol.steps li{counter-increment:s}
+ol.steps li::before{content:counter(s);display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:3rem;color:var(--brass);line-height:1}
+ol.steps strong{display:block;margin:.4rem 0 .25rem}
+ol.steps p{margin:0;color:var(--muted);font-size:.97rem}
+
+.tiers{max-width:34rem;display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line)}
+.tier{padding:1.75rem;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.tier:last-child{border-right:0}
+.tier.feature{background:var(--panel)}
+.tier h3{font-size:1.8rem;text-transform:uppercase}
+.price{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:3rem;margin:.6rem 0 .2rem}
+.tier .note{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
+.tier ul{padding-left:1.1rem;margin:0 0 1.5rem;flex:1}
+.tier li{margin:.35rem 0}
+.payline{color:var(--muted);margin-top:1.25rem;max-width:60ch}
+
+.policy p{max-width:65ch;color:var(--muted)}
+.policy h3{font-size:1.5rem;text-transform:uppercase;margin:1.5rem 0 .5rem;color:var(--ink)}
+.policy ul{max-width:65ch;color:var(--muted);padding-left:1.1rem;margin:0}
+.policy li{margin:.45rem 0}
+.policy li strong{color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.92rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:3rem;gap:1.5rem}
+  .two{grid-template-columns:1fr}
+  ol.steps{grid-template-columns:1fr 1fr}
+  .tiers{grid-template-columns:1fr}
+  .tier{border-right:0;border-bottom:1px solid var(--line)}
+  .tier:last-child{border-bottom:0}
+  .top nav{display:none}
+}
+@media (max-width:480px){ ol.steps{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="index.html" style="color:var(--ink);text-decoration:none">The 1% Society</a>
+    <nav aria-label="Site"><a href="index.html">Home</a><a href="join.html">Text sign-up</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+  </header>
+  <section class="policy" style="border-top:0">
+    <h2>Terms &amp; Conditions</h2>
+    <p>Last updated November 26, 2026</p>
+
+    <h3>Who we are</h3>
+    <p>The 1% Society is a coaching program run by Omar Palmer under 1PercentSociety LLC, Columbia, Maryland. Contact: <a href="mailto:ohmee8@gmail.com">ohmee8@gmail.com</a>.</p>
+    <h3>The program</h3>
+    <p>A 12 month online coaching program covering personalized training, nutrition guidance, daily accountability, weekly check ins, group calls, community access and business coaching. Your term starts on your enrollment date. Every client signs a coaching agreement before paying. If anything here differs from your signed agreement, the agreement controls.</p>
+    <h3>Price and payment</h3>
+    <p>The program costs $5,000 USD. You can pay in full, or pay $3,000 down and then $500 per month until $5,000 is paid. Payments are processed by Stripe. Where offered at checkout, financing providers such as Klarna are subject to their own terms. We may pause or end services if payments are not made as agreed.</p>
+    <h3>Your responsibilities</h3>
+    <p>You agree to communicate consistently, complete weekly check ins, attend group calls, follow your training, nutrition and business plans, and track your progress honestly.</p>
+    <h3>Results guarantee and refunds</h3>
+    <p>If you attend at least 80% of group calls, complete at least 80% of weekly check ins, follow the program for your full 12 month term, and do not see a measurable result such as added muscle, lower body fat or improved testosterone levels, you are eligible for a refund. Request a refund by emailing us before your term ends with your check in history and progress records. Clients below 80% attendance are not eligible for a refund. Outside of this guarantee, payments are final.</p>
+    <h3>$5,000 revenue guarantee</h3>
+    <p>If you meet the same attendance requirements, complete your assigned business tasks, and do not generate at least $5,000 in business revenue within your term, we continue business coaching at no extra cost until you do. This remedy is continued coaching, not a cash refund.</p>
+    <h3>Billing disputes</h3>
+    <p>If you have a problem with a charge, please contact us first so we can resolve it directly.</p>
+    <h3>Not medical advice</h3>
+    <p>We provide fitness, nutrition, lifestyle and business coaching only. We do not diagnose or treat any condition and do not provide medications, hormones or prescriptions. Talk to your doctor before starting a new training or nutrition program. Results vary by individual.</p>
+    <h3>Confidentiality</h3>
+    <p>Coaching materials, systems and private program information are for your personal use only and may not be shared, copied or resold.</p>
+    <h3>Ending services</h3>
+    <p>We may pause or end services without refund if a client repeatedly fails to communicate, check in or follow the program, or acts dishonestly about work or results.</p>
+    <h3>SMS Terms</h3>
+    <p>1PercentSociety LLC runs The 1% Society daily coaching texts.</p>
+    <ul>
+      <li><strong>What they are:</strong> recurring reminder texts from your coaching plan, such as meals and prep, training sessions, sleep and check-ins. They go to current coaching clients only.</li>
+      <li><strong>How to sign up:</strong> enter your name and mobile number on our <a href="join.html">text sign-up page</a> and check the consent box. You'll get a text confirming you're signed up. Consent is not a condition of coaching.</li>
+      <li><strong>How often:</strong> up to 6 msgs/day. Message frequency varies with your plan.</li>
+      <li><strong>Cost:</strong> Message and data rates may apply.</li>
+      <li><strong>Stop:</strong> reply STOP at any time. You'll get one text confirming you're unsubscribed, and no more texts after that. Reply START to sign back up.</li>
+      <li><strong>Help:</strong> reply HELP, or email <a href="mailto:ohmee8@gmail.com">ohmee8@gmail.com</a>.</li>
+      <li><strong>Carriers:</strong> carriers are not liable for delayed or undelivered messages.</li>
+      <li><strong>Eligibility:</strong> you must be 18 or older, the account holder of the mobile number you sign up with (or have their permission), and in the United States.</li>
+      <li><strong>Privacy:</strong> see our <a href="privacy.html">Privacy Policy</a>. We do not share your mobile number or text consent with third parties for marketing.</li>
+    </ul>
+    <h3>Governing law</h3>
+    <p>These terms are governed by the laws of the State of Maryland.</p>
+
+  </section>
+</div>
+<footer>
+  <div class="wrap row">
+    <span>&copy; 2026 1PercentSociety LLC. Columbia, Maryland.</span>
+    <span><a href="join.html">Text sign-up</a> &nbsp; <a href="terms.html">Terms &amp; Conditions</a> &nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp; <a href="index.html#policies">Refunds</a></span>
+  </div>
+</footer>
+</body>
+</html>

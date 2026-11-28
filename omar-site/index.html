@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 1% Society | Omar Palmer Coaching</title>
+<meta name="description" content="12 month fitness and business coaching for men by Omar Palmer. 1PercentSociety LLC, Columbia, Maryland.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#18221D; --panel:#202D27; --line:#34453C;
+  --ink:#ECE6D8; --muted:#A9B2A6; --brass:#C49A4A; --brass-ink:#18221D;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#EEEBE3; --panel:#E3DFD3; --line:#C9C3B3;
+    --ink:#1B2620; --muted:#55615A; --brass:#8E6A25; --brass-ink:#F6F2E8;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#EEEBE3; --panel:#E3DFD3; --line:#C9C3B3;
+  --ink:#1B2620; --muted:#55615A; --brass:#8E6A25; --brass-ink:#F6F2E8;
+}
+:root[data-theme="dark"]{
+  --bg:#18221D; --panel:#202D27; --line:#34453C;
+  --ink:#ECE6D8; --muted:#A9B2A6; --brass:#C49A4A; --brass-ink:#18221D;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:1.0625rem;line-height:1.6}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;line-height:.95;margin:0}
+a{color:var(--brass)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.mark{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:1.4rem;letter-spacing:.02em}
+.top nav a{color:var(--muted);text-decoration:none;margin-left:1.25rem;font-size:.95rem}
+.top nav a:hover{color:var(--ink)}
+
+.hero{padding:4.5rem 0 3.5rem;display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:end}
+.hero h1{font-weight:900;font-size:clamp(3.4rem,10vw,7.5rem);text-transform:uppercase;letter-spacing:-.01em}
+.hero p.lede{font-size:1.2rem;max-width:34ch;color:var(--ink);margin:0 0 1.5rem}
+.hero .by{color:var(--muted);margin:1.25rem 0 0}
+.btn{display:inline-block;background:var(--brass);color:var(--brass-ink);text-decoration:none;font-weight:600;padding:.9rem 1.4rem;border-radius:2px}
+.btn:hover{filter:brightness(1.08)}
+
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(2.2rem,5vw,3.2rem);text-transform:uppercase;margin-bottom:1.75rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+ul.inc{list-style:none;padding:0;margin:0}
+ul.inc li{padding:.85rem 0;border-bottom:1px solid var(--line)}
+ul.inc li strong{display:block}
+ul.inc li span{color:var(--muted)}
+
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+ol.steps li{counter-increment:s}
+ol.steps li::before{content:counter(s);display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:3rem;color:var(--brass);line-height:1}
+ol.steps strong{display:block;margin:.4rem 0 .25rem}
+ol.steps p{margin:0;color:var(--muted);font-size:.97rem}
+
+.tiers{max-width:34rem;display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line)}
+.tier{padding:1.75rem;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.tier:last-child{border-right:0}
+.tier.feature{background:var(--panel)}
+.tier h3{font-size:1.8rem;text-transform:uppercase}
+.price{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:3rem;margin:.6rem 0 .2rem}
+.tier .note{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
+.tier ul{padding-left:1.1rem;margin:0 0 1.5rem;flex:1}
+.tier li{margin:.35rem 0}
+.payline{color:var(--muted);margin-top:1.25rem;max-width:60ch}
+
+.policy p{max-width:65ch;color:var(--muted)}
+.policy h3{font-size:1.5rem;text-transform:uppercase;margin:1.5rem 0 .5rem;color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.92rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:3rem;gap:1.5rem}
+  .two{grid-template-columns:1fr}
+  ol.steps{grid-template-columns:1fr 1fr}
+  .tiers{grid-template-columns:1fr}
+  .tier{border-right:0;border-bottom:1px solid var(--line)}
+  .tier:last-child{border-bottom:0}
+  .top nav{display:none}
+}
+@media (max-width:480px){ ol.steps{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark">The 1% Society</div>
+    <nav aria-label="Page sections">
+      <a href="#included">Program</a>
+      <a href="#how">How to join</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#guarantee">Guarantee</a>
+      <a href="#policies">Policies</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>The 1% Society</h1>
+      <p class="by">12 month coaching by Omar Palmer</p>
+    </div>
+    <div>
+      <p class="lede">For men who want more muscle, less body fat, and natural testosterone above 1000. Plus the business skills to build a service business that pays for itself.</p>
+      <a class="btn" href="https://instagram.com/_omarpalmer">Book a consultation call</a>
+    </div>
+  </div>
+
+  <section id="included">
+    <div class="two">
+      <div>
+        <h2>What you get</h2>
+        <p style="color:var(--muted);max-width:40ch">The discipline you build in the gym is the same discipline that builds a business. So we coach both, every week, for a full year.</p>
+      </div>
+      <ul class="inc">
+        <li><strong>Personalized training</strong><span>Built for muscle, strength, physique and natural testosterone support.</span></li>
+        <li><strong>Custom nutrition guidance</strong><span>Eating to lose fat, build muscle and support healthy hormones.</span></li>
+        <li><strong>Weekly check ins and group calls</strong><span>We track your body and your business progress side by side.</span></li>
+        <li><strong>Daily accountability</strong><span>Structure and follow through every day, not just on check in day. Clients can get optional reminder texts from their plan: <a href="join.html">sign up for texts</a>.</span></li>
+        <li><strong>The 1% Society community</strong><span>Access to the private community of men in the program.</span></li>
+        <li><strong>Business coaching</strong><span>Offer creation, pricing, lead generation, sales, fulfillment and reinvestment for a service based business.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How to join</h2>
+    <ol class="steps">
+      <li><strong>Reach out</strong><p>DM @_omarpalmer on Instagram or email ohmee8@gmail.com to request a call.</p></li>
+      <li><strong>Consultation call</strong><p>We go over your goals and confirm the program is a fit.</p></li>
+      <li><strong>Sign and pay</strong><p>You sign the coaching agreement and pay through a secure Stripe checkout link or invoice.</p></li>
+      <li><strong>Start</strong><p>Your 12 month term begins on your enrollment date and you receive your plan.</p></li>
+    </ol>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="tiers">
+      <div class="tier feature">
+        <h3>The 1% Society</h3>
+        <div class="price">$5,000</div>
+        <p class="note">12 months. Pay in full, or $3,000 down then $500 per month until paid.</p>
+        <ul>
+          <li>Personalized training and nutrition</li>
+          <li>Weekly check ins and group calls</li>
+          <li>Daily accountability</li>
+          <li>The 1% Society community</li>
+          <li>Business coaching and sales systems</li>
+          <li>Results guarantee and $5,000 revenue guarantee</li>
+        </ul>
+      </div>
+    </div>
+    <p class="payline">All payments are processed securely through Stripe. Every client signs a coaching agreement before paying that lays out the full program, payment terms and guarantees.</p>
+  </section>
+
+  <section id="guarantee" class="policy">
+    <h2>Guarantees</h2>
+    <h3>Results guarantee</h3>
+    <p>If you show up and do the work for your full 12 month term and don't see a measurable result, like added muscle, lower body fat or improved testosterone levels, you are eligible for a refund.</p>
+    <h3>$5,000 revenue guarantee</h3>
+    <p>If you follow the business plan and don't generate at least $5,000 in business revenue within your 12 month term, we keep coaching you on the business side at no extra cost until you do.</p>
+    <h3>Who qualifies</h3>
+    <p>To qualify for either guarantee you must attend at least 80% of group calls and complete at least 80% of weekly check ins, follow your training and nutrition plan, do your assigned business tasks, and track your progress honestly. Clients under 80% attendance are not eligible for a refund or either guarantee.</p>
+  </section>
+
+  <section id="policies" class="policy">
+    <h2>Policies</h2>
+    <h3>Refunds</h3>
+    <p>Refunds are issued only under the results guarantee above. Full terms are on our <a href="terms.html">Terms page</a>. Outside of that, payments are final because the program includes customized coaching, accountability and access to our systems.</p>
+    <h3>Billing questions</h3>
+    <p>If you have a problem with a charge, contact us first at <a href="mailto:ohmee8@gmail.com">ohmee8@gmail.com</a> and we will work it out with you.</p>
+    <h3>Health disclaimer</h3>
+    <p>This program provides fitness, nutrition, lifestyle and business coaching only. It is not medical advice, diagnosis or treatment, and no medications, hormones or prescriptions are provided. Talk to your doctor before starting any new training or nutrition program. Individual results vary and depend on your effort.</p>
+    <h3>Contact</h3>
+    <p>Email: <a href="mailto:ohmee8@gmail.com">ohmee8@gmail.com</a><br>Instagram: <a href="https://instagram.com/_omarpalmer">@_omarpalmer</a></p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap row">
+    <span>&copy; 2026 1PercentSociety LLC. Columbia, Maryland.</span>
+    <span><a href="join.html">Text sign-up</a> &nbsp; <a href="terms.html">Terms &amp; Conditions</a> &nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp; <a href="#policies">Refunds</a></span>
+  </div>
+</footer>
+</body>
+</html>
