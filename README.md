@@ -86,7 +86,29 @@ The business name, email, texts-per-day limit and consent wording live in `lib/b
 
 If a client file still has a problem, such as a placeholder phone number, that client is skipped and nobody gets texted by mistake. The admin page lists what's wrong.
 
+`npm test` also checks every client file: at most 6 texts on any day for the next ten weeks (the number the consent text promises), every text one plain SMS, never "supper".
+
 Placeholders you can use in any text: `{name}` `{site}` `{weekday}` `{date}` `{week}` `{day}` and `{until:2026-11-22}`, which becomes "in 6 days", "tomorrow" or "today".
+
+## The current clients
+
+Every file in `clients/` was written from that client's own plan site: the site's day-schedule code was run for each day of a week and the texts follow those times, meals, sessions and goals. Each file's top comment says what the plan is and anything to check. Every phone is a placeholder, so nothing sends until the real cell number goes in.
+
+To turn a client on: put their cell in `phone` (`+1` and ten digits for the US and Canada), deploy, and send them https://omarpalmerfitness.netlify.app/join so they opt in.
+
+Clients that need something extra:
+
+- **Javon** works a weekly rotation (days, nights, evenings). Set `ANCHOR_MONDAY` and `ANCHOR_SHIFT` in `clients/javon.js` to the shift he's on that week. His site only stores it on his phone.
+- **Jorge, Eric, Kyale**: their sites let them change a day's shift, or show the same day all week. The texts follow the site's default week; adjust if Omar says otherwise.
+- **Bailey, CJ, Daniel, Malachi** work nights, so some texts are after midnight. Those are listed on the next calendar day in their files.
+- **Raheem**'s site has no lock; turn the code on in his site settings.
+
+### International clients
+
+Lorenzo and Rueben (Australia), Luis (Germany) and Nick (Colombia) live outside the US. Their files use their own time zones, but before they can get texts:
+
+1. In Twilio, Messaging, Settings, Geo permissions, turn on Australia, Germany and Colombia. Texts to other countries cost more than US texts (check Twilio's pricing page per country).
+2. The sign-up page only accepts US numbers, so they can't opt in there yet. Either change the page and `/api/join` to take international numbers, or put them on WhatsApp instead.
 
 ## How sending works
 
